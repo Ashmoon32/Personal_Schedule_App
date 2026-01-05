@@ -1,3 +1,16 @@
+<?php 
+    if(isset($_POST["register_btn"]))
+    {
+        $username = $_POST["username"];
+        $password = $_POST["password"];
+        $email = $_POST["email"];
+
+        echo "Username : $username <br>";
+        echo "Email : $email <br>"; 
+        echo "Password : " . $password;
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +22,7 @@
 <body class="bg-light">
     <div class="container mt-5">
         <div class="row justify-content-center">
-            <div class="col md-4">
+            <div class="col-md-4">
                 <div class="card shadow-sm">
                     <div class="card-body">
                         <h3 class="text-center mb-4">
