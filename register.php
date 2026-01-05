@@ -1,13 +1,29 @@
 <?php 
+
+    require_once "db.php";
+
     if(isset($_POST["register_btn"]))
     {
         $username = $_POST["username"];
         $password = $_POST["password"];
         $email = $_POST["email"];
 
-        echo "Username : $username <br>";
-        echo "Email : $email <br>"; 
-        echo "Password : " . $password;
+        $hashed_password = password_hash($password, PASSWORD_DEFAULT); 
+
+        try {
+            $sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
+            $stmt = $pdo->prepare($sql);
+
+            if($stmt->execute([$username, $email, $hashed_password])) {
+                echo "<div class='alert alert-success text-center'>Registration successful! You can login now.</div>";
+            }
+        } catch(PDOException $e) {
+            if($e->getCode() == 23000) {
+                echo "<div class='alert alert-danger text-center'>Email already registered!</div>";
+            } else {
+                echo "<div class='alert alert-danger text-center'> Error: " . $e->getMessage() . "</div>";
+            }
+        }
     }
 ?>
 
